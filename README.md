@@ -36,7 +36,6 @@ Diff = A ⊕ B ⊕ Bin
 
 Borrow out = A'Bin + A'B + BBin
 
-**Truthtable**
 
 **Procedure**
 
@@ -46,10 +45,32 @@ Write the detailed procedure here
 
 /* Program to design a half subtractor and full subtractor circuit and verify its truth table in quartus using Verilog programming. Developed by: RegisterNumber:
 */
+```
+module fulladder(input A,B,Cin,output SUM,CARRY,BO,DIFF);
 
+//nput A,B,Cin
+
+//output SUM,CARRY,BO,DIFF;
+
+//Full adder logic
+
+assign SUM=A^B^Cin;
+
+assign CARRY=((A&B)|(B&Cin)|(A&Cin));
+
+//Full Subtractor logic
+
+assign DIFF=A^B^Cin;
+
+assign BO=((~A&B)|(B&Cin)|(~A&Cin));
+
+endmodule
+```
 **RTL Schematic**
+<img width="1917" height="1013" alt="image" src="https://github.com/user-attachments/assets/6c0f08ac-35b3-439e-b872-ab3a76907669" />
 
 **Output Timing Waveform**
+<img width="1917" height="1030" alt="image" src="https://github.com/user-attachments/assets/c8798462-866c-45fb-a4bb-793c86c769bf" />
 
 **Result:**
 
